@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>រីករាយថ្ងៃបុណ្យគ្រិស្តម៉ាស Eing! 🎄❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kantumruy Pro for crisp, modern Khmer typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background: radial-gradient(circle at top, #5c0f14 0%, #2a0608 60%, #140203 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff8eb;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Snowfall Animation */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.85);
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(25px) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Soft glowing fairy lights at top */
+        .fairy-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 5;
+            pointer-events: none;
+            padding: 0 8px;
+        }
+        .light-bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffe082;
+            box-shadow: 0 0 12px 4px rgba(255, 215, 0, 0.6);
+            animation: twinkle 1.8s infinite alternate ease-in-out;
+        }
+        .light-bulb:nth-child(2n) {
+            background: #ff8a80;
+            box-shadow: 0 0 12px 4px rgba(255, 82, 82, 0.6);
+            animation-delay: 0.6s;
+        }
+        .light-bulb:nth-child(3n) {
+            background: #b9f6ca;
+            box-shadow: 0 0 12px 4px rgba(105, 240, 174, 0.5);
+            animation-delay: 1.2s;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* 3D-style Gift Box Container */
+        .gift-wrapper {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: giftBounce 2.2s infinite ease-in-out;
+        }
+
+        .gift-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-wrapper.opening {
+            animation: none;
+            pointer-events: none;
+        }
+
+        @keyframes giftBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            15% { transform: translateY(-10px) rotate(-3deg); }
+            30% { transform: translateY(0) rotate(3deg); }
+            45% { transform: translateY(-6px) rotate(-1.5deg); }
+            60% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Gift Base */
+        .gift-box-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 156px;
+            height: 120px;
+            background: linear-gradient(135deg, #c62828 0%, #8e0000 100%);
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 -10px 20px rgba(0,0,0,0.25);
+            border: 2px solid rgba(255, 215, 0, 0.35);
+            overflow: hidden;
+        }
+
+        /* Vertical Ribbon on Base */
+        .gift-box-base::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #fff3b0, #b8860b);
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Horizontal Ribbon Accent on Base */
+        .gift-box-base::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 18px;
+            background: linear-gradient(180deg, #d4af37, #fff3b0, #b8860b);
+            opacity: 0.9;
+        }
+
+        /* Gift Lid */
+        .gift-lid {
+            position: absolute;
+            bottom: 108px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 174px;
+            height: 44px;
+            background: linear-gradient(135deg, #e53935 0%, #9b0000 100%);
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            z-index: 2;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #fff3b0, #b8860b);
+        }
+
+        /* Ribbon Bow */
+        .gift-bow {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 36px;
+            z-index: 3;
+        }
+        .bow-loop {
+            position: absolute;
+            width: 40px;
+            height: 32px;
+            border: 9px solid #f5d061;
+            border-radius: 50% 50% 0 50%;
+            box-shadow: inset 0 0 6px rgba(139, 101, 8, 0.5), 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .bow-loop.left {
+            left: 0;
+            transform: rotate(-15deg);
+        }
+        .bow-loop.right {
+            right: 0;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(15deg);
+        }
+        .bow-center {
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 22px;
+            background: linear-gradient(135deg, #fff3b0, #d4af37);
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Open state animation */
+        .gift-wrapper.opened .gift-lid {
+            transform: translate(-50%, -140px) rotate(-25deg) scale(0.8);
+            opacity: 0;
+        }
+        .gift-wrapper.opened .gift-box-base {
+            transform: translateX(-50%) scale(0.92);
+            opacity: 0;
+            transition: all 0.5s ease 0.2s;
+        }
+
+        /* Card Reveal Animation */
+        .letter-card {
+            background: linear-gradient(160deg, #fffdf9 0%, #fff4e0 100%);
+            color: #4a1c1c;
+            border: 2px solid #d4af37;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(212, 175, 55, 0.18);
+            transform: scale(0.8) translateY(30px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .letter-card.visible {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Gold Shimmer Text */
+        .gold-text {
+            background: linear-gradient(90deg, #fceabb 0%, #f8b500 50%, #fceabb 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Pulsing Hint */
+        .pulse-hint {
+            animation: pulseText 2s infinite ease-in-out;
+        }
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.75; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen px-4 py-10 relative">
+
+    <!-- Fairy Lights -->
+    <div class="fairy-lights" id="fairyLights"></div>
+
+    <!-- Floating Snow Container -->
+    <div id="snowContainer"></div>
+
+    <!-- Floating Music Player Button -->
+    <button id="musicBtn" onclick="toggleMusic()" class="fixed top-5 right-4 sm:right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-red-900/80 hover:bg-red-800 border border-yellow-400/50 text-yellow-100 text-sm font-medium shadow-lg backdrop-blur-md transition-all active:scale-95">
+        <span id="musicIcon">🎵</span>
+        <span id="musicText">ចាក់ភ្លេងគ្រិស្តម៉ាស</span>
+    </button>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center justify-center text-center">
+
+        <!-- Stage 1: Gift Box View -->
+        <section id="giftSection" class="w-full flex flex-col items-center transition-all duration-500">
+            <!-- Header Title -->
+            <div class="mb-10 mt-6">
+                <p class="text-yellow-300/90 text-sm sm:text-base tracking-wide mb-2 font-medium">✨ សម្រាប់មនុស្សពិសេសរបស់បង ✨</p>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-relaxed gold-text drop-shadow-md">
+                    រីករាយថ្ងៃបុណ្យគ្រិស្តម៉ាស<br>អូនសម្លាញ់ Eing! 🎄❤️
+                </h1>
+            </div>
+
+            <!-- Interactive Gift Box -->
+            <div id="giftBox" class="gift-wrapper my-4" onclick="openGift()" role="button" aria-label="Open Christmas Gift">
+                <div class="gift-lid">
+                    <div class="gift-bow">
+                        <div class="bow-loop left"></div>
+                        <div class="bow-loop right"></div>
+                        <div class="bow-center"></div>
+                    </div>
+                </div>
+                <div class="gift-box-base"></div>
+            </div>
+
+            <!-- Glow underneath gift -->
+            <div class="w-40 h-5 bg-yellow-400/20 rounded-full blur-xl -mt-2 mb-8"></div>
+
+            <!-- Call to action prompt -->
+            <p class="pulse-hint text-yellow-100 text-base sm:text-lg font-medium bg-red-950/60 border border-yellow-500/30 px-5 py-2.5 rounded-full shadow-md">
+                ចុចលើប្រអប់កាដូរនេះដើម្បីបើកមើល 🎁
+            </p>
+        </section>
+
+        <!-- Stage 2: Love Letter Card (Hidden initially) -->
+        <section id="letterSection" class="hidden w-full max-w-md mx-auto mt-4">
+            <div id="letterCard" class="letter-card rounded-3xl p-6 sm:p-8 text-left relative overflow-hidden">
+                <!-- Decorative corner sparkles -->
+                <div class="flex justify-between items-center mb-4 border-b border-yellow-600/25 pb-3">
+                    <span class="text-2xl">🎄</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-red-800/75 bg-red-100 px-3 py-1 rounded-full">
+                        Merry Christmas 2026
+                    </span>
+                    <span class="text-2xl">🎁</span>
+                </div>
+
+                <!-- Love Letter Content in Khmer -->
+                <div class="space-y-4 text-sm sm:text-base leading-loose text-stone-800 font-normal">
+                    <p class="font-bold text-red-800 text-base sm:text-lg">
+                        ជូនចំពោះ Eing ជាទីស្រឡាញ់របស់បង,
+                    </p>
+
+                    <p>
+                        រីករាយថ្ងៃបុណ្យគ្រិស្តម៉ាស! ឆ្នាំនេះបងអាចមិនមានកាដូរធំដុំជាវត្ថុជូនអូនទេ ប៉ុន្តែអ្វីដែលមានតម្លៃបំផុតដែលបងមាន គឺបេះដូង និងក្តីស្រឡាញ់ដែលបងតែងតែមានចំពោះអូនជានិច្ច។
+                    </p>
+
+                    <p>
+                        អរគុណអូនដែលតែងតែនៅក្បែរបង អរគុណសម្រាប់ស្នាមញញឹម និងភាពកក់ក្តៅគ្រប់ពេលវេលា។ បងសង្ឃឹមថាគ្រិស្តម៉ាសនេះ និងថ្ងៃខាងមុខទៀត អូននឹងមានតែសេចក្តីសុខ សុខភាពល្អ និងញញឹមជានិច្ច។ បងស្រឡាញ់អូនខ្លាំងណាស់! ❤️✨
+                    </p>
+
+                    <div class="pt-4 text-right">
+                        <p class="text-red-800 font-bold text-base">
+                            ពីមនុស្សដែលស្រឡាញ់អូន Fever_Chea 🥰😁❤️ 💌
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Replay Button -->
+            <button onclick="resetGift()" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-yellow-500/20 hover:bg-yellow-500/30 border border-yellow-400/40 text-yellow-100 text-sm font-medium transition-all active:scale-95">
+                <span>🔄</span>
+                <span>បើកកាដូរម្តងទៀត</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- JavaScript for Snow, Confetti, Animations & Web Audio Music Box -->
+    <script>
+        // 1. Generate Fairy Lights
+        const fairyLightsEl = document.getElementById('fairyLights');
+        const bulbCount = window.innerWidth < 640 ? 12 : 20;
+        for (let i = 0; i < bulbCount; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'light-bulb';
+            fairyLightsEl.appendChild(bulb);
+        }
+
+        // 2. Generate Animated Snowflakes
+        const snowContainer = document.getElementById('snowContainer');
+        const snowflakeSymbols = ['❄', '❅', '❆', '•'];
+        const flakeCount = 35;
+
+        for (let i = 0; i < flakeCount; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = snowflakeSymbols[Math.floor(Math.random() * snowflakeSymbols.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            snowContainer.appendChild(flake);
+        }
+
+        // 3. Web Audio API Music Box: "We Wish You a Merry Christmas"
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimeout = null;
+        let currentNoteIndex = 0;
+
+        // Frequency map (Hz)
+        const NOTES = {
+            G3: 196.00, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+            G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+        };
+
+        // Melody sequence [frequency, duration_in_beats]
+        const melody = [
+            // We wish you a merry Christmas
+            [NOTES.C4, 1], [NOTES.F4, 1], [NOTES.F4, 0.5], [NOTES.G4, 0.5], [NOTES.F4, 0.5], [NOTES.E4, 0.5],
+            [NOTES.D4, 1], [NOTES.D4, 1],
+            // We wish you a merry Christmas
+            [NOTES.D4, 1], [NOTES.G4, 1], [NOTES.G4, 0.5], [NOTES.A4, 0.5], [NOTES.G4, 0.5], [NOTES.F4, 0.5],
+            [NOTES.E4, 1], [NOTES.C4, 1],
+            // We wish you a merry Christmas
+            [NOTES.C4, 1], [NOTES.A4, 1], [NOTES.A4, 0.5], [NOTES.Bb4, 0.5], [NOTES.A4, 0.5], [NOTES.G4, 0.5],
+            [NOTES.F4, 1], [NOTES.D4, 1],
+            // And a happy new year
+            [NOTES.C4, 0.5], [NOTES.C4, 0.5], [NOTES.D4, 1], [NOTES.G4, 1], [NOTES.E4, 1],
+            [NOTES.F4, 2]
+        ];
+
+        const BEAT_MS = 440; // Gentle music-box tempo
+
+        function playMusicBoxNote(freq, durationSec) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // Sine wave with gentle overtone gives a sweet music-box chime
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec * 1.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + durationSec * 1.5);
+        }
+
+        function scheduleNextNote() {
+            if (!isPlaying) return;
+            const [freq, beats] = melody[currentNoteIndex];
+            const durationMs = beats * BEAT_MS;
+            playMusicBoxNote(freq, durationMs / 1000);
+
+            currentNoteIndex = (currentNoteIndex + 1) % melody.length;
+            melodyTimeout = setTimeout(scheduleNextNote, durationMs);
+        }
+
+        function startMusic() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (!isPlaying) {
+                isPlaying = true;
+                updateMusicButton();
+                scheduleNextNote();
+            }
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            clearTimeout(melodyTimeout);
+            updateMusicButton();
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateMusicButton() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+            if (isPlaying) {
+                icon.textContent = '🔇';
+                text.textContent = 'បិទភ្លេង';
+            } else {
+                icon.textContent = '🎵';
+                text.textContent = 'ចាក់ភ្លេងគ្រិស្តម៉ាស';
+            }
+        }
+
+        // 4. Confetti Burst Effect
+        function launchCelebration() {
+            const colors = ['#ff3b3b', '#ffd700', '#ffffff', '#ff85a2'];
+            confetti({
+                particleCount: 90,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: colors
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 55,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 55,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 300);
+        }
+
+        // 5. Open & Replay Gift Interactions
+        function openGift() {
+            const giftBox = document.getElementById('giftBox');
+            const giftSection = document.getElementById('giftSection');
+            const letterSection = document.getElementById('letterSection');
+            const letterCard = document.getElementById('letterCard');
+
+            // Automatically start Christmas music on user click
+            startMusic();
+
+            // Animate gift box lid popping off
+            giftBox.classList.add('opening', 'opened');
+            launchCelebration();
+
+            // Transition to the love letter card
+            setTimeout(() => {
+                giftSection.classList.add('hidden');
+                letterSection.classList.remove('hidden');
+                // Trigger smooth fade/scale in
+                requestAnimationFrame(() => {
+                    letterCard.classList.add('visible');
+                });
+            }, 700);
+        }
+
+        function resetGift() {
+            const giftBox = document.getElementById('giftBox');
+            const giftSection = document.getElementById('giftSection');
+            const letterSection = document.getElementById('letterSection');
+            const letterCard = document.getElementById('letterCard');
+
+            letterCard.classList.remove('visible');
+            setTimeout(() => {
+                letterSection.classList.add('hidden');
+                giftBox.classList.remove('opening', 'opened');
+                giftSection.classList.remove('hidden');
+            }, 350);
+        }
+    </script>
+</body>
+</html>
